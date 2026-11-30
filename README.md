@@ -36,3 +36,11 @@ Presentation-only improvements: animated home scanner motif, tap feedback, live 
 - Navy scanner, champagne accents, merlot recipe surfaces, warm ivory canvas and matching icons.
 - No changes to barcode logic, verdict meanings, recipe content or local storage.
 - Design guidance: https://accessibility.huit.harvard.edu/color
+
+## v2.0 — Neon / Futuristic
+- Full circular animated scanner button, four real shortcuts, luminous floating navigation and matching icons.
+- Holographic product stage uses actual database photo when supplied, otherwise a generic scan icon. No simulated product photos.
+- Horizontal recipe cards, quick category chips and collapsible filters. Existing 100 recipes and source links retained; category icons rather than dish photographs.
+- Original barcode assessment, API lookup and camera code preserved. Local data key unchanged.
+- Local wave.svg is cached with app shell. CSS/SVG animation, no new dependencies; reduced motion supported.
+- Chromium simulation: four viewport sizes, navigation, recipe category filter and detail, all three verdict states, camera overlay and reduced motion. Live phone camera, network APIs and service worker update not retested.
