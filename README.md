@@ -53,3 +53,10 @@ Presentation-only improvements: animated home scanner motif, tap feedback, live 
 - 2, 5, 10, 20, 30 km radius, diet and venue-type filters. In-memory five-minute query cache; manual searches only, no background polling. Public community API is suitable for light personal use only; if usage scales, migrate to a supported hosted provider. Optional map uses Leaflet 1.9.4 and standard OSM tiles (no prefetch or offline tile caching).
 - Sources and policies: https://wiki.openstreetmap.org/wiki/Key:diet:gluten_free ; https://www.openstreetmap.org/copyright ; https://operations.osmfoundation.org/policies/tiles/ ; https://overpass.private.coffee/ ; https://open-meteo.com/en/docs/geocoding-api ; https://www.geonames.org/ ; https://leafletjs.com/ . Open-Meteo free API is for non-commercial use; check provider terms before broader deployment.
 - Always verify the current menu and preparation with the venue. Location permission, live endpoints and map tiles must be checked on the actual HTTPS deployment.
+
+## v2.2.0 — Radar connection recovery
+
+- Central Europe: Dresel Europe (regional OSM), then Private.coffee, then FOSSGIS. Elsewhere: the two global providers. Provider changes are automatic on timeout, HTTP error, network/CORS failure or invalid/incomplete response. A successful empty result is not an error.
+- Single dietary tag query with a bounded rectangle and local exact-radius and venue-type filtering. The regional mirror uses form POST, global mirrors use GET. Request timeouts are 10/11/12 seconds; user may cancel. Server-side query timeout is 8 seconds.
+- Visible provider progress and expandable diagnostics. Successful results may be reused for 5 minutes, or up to 1 hour on failure (clearly labelled), in memory only. No new persistent location data. No unverified external search results.
+- Provider documentation: https://ovp.dresel.systems/ ; https://overpass.private.coffee/ ; https://wiki.openstreetmap.org/wiki/Overpass_API . All public services are best effort; live network access from the build environment was blocked by DNS. Simulated tests do not establish live availability.
