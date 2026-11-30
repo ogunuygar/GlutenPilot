@@ -1,9 +1,54 @@
-# GlutenPilot 2.7 — Google Maps developer demo (not for production)
+# GlutenPilot v2.8.0 — Barcode scanner + Gluten-Free Kitchen
 
-Private development/test build. Keep your normal v2.6 site unchanged. Unzip to a private folder and serve locally (e.g. `python -m http.server 8000 --bind 127.0.0.1` from this folder, then open http://localhost:8000). Do not publish this demo key or build to the public repository. GPS requires localhost or a secure HTTPS origin.
+English, mobile-first PWA. No account or app backend. Scan a barcode; Open Food Facts is checked first and USDA FoodData Central (exact GTIN only, DEMO_KEY limits) is a fallback if ingredients are missing. If no reliable information is retrieved, read the current package manually. No ingredient-photo/OCR feature or manufacturer/web search links. Database product pictures are optional.
 
-Radar defaults to Google Maps demo and offers Geoapify as a separate fallback. No key entry is needed. Google searches return possible matches, not verified gluten-free venues. Exact straight-line radius is enforced locally; queries use a location bias and up to 20 results each, not exhaustive. Google results are not persisted, not mixed with Geoapify or plotted on its OSM map. City lookup uses the existing Geoapify key. Google demo quotas and restrictions apply; production use requires standard billing. Rotate exposed credentials and restrict them before broader use.
+## Result meanings
+- Red: possible gluten ingredient, allergen or warning found.
+- Green: explicit gluten-free wording in the database with an ingredient list and no detected conflicting terms. **Not a safety guarantee.**
+- Amber: insufficient information, wheat-free only, oats, ambiguous or unidentified cross-contact. Explicit traces of only recognized non-gluten allergens (e.g. eggs, milk, soy, lupin) no longer block a green claim. Other allergen information remains visible; unknown or gluten-related trace warnings still require review.
 
-Google privacy: https://policies.google.com/privacy ; terms: https://maps.google.com/help/terms_maps/ ; developer demo: https://developers.google.com/maps/documentation/javascript/demo-key
+Affirmative free-from wording (including Weizenfrei, Weizenfree, wheat-free, gluten-free, glutenfrei, without gluten) is not itself a warning. Independent ingredients, allergen tags and trace warnings remain active. Negated claims are treated cautiously. Always verify the actual package. Wheat allergy is distinct from coeliac disease. Database records can be stale, incomplete or incorrect.
 
-Existing barcode scanning, recipes and storage code are unchanged. Geoapify mode retains its map and dietary filters.
+## Install / update
+Upload all ZIP contents, including icons/, to your existing GitHub Pages repository root. Open HTTPS in Safari or Chrome and allow camera access. More → Check for updates → Update now. Your previous storage key is unchanged; old personal recipes, shopping lists and diary entries remain in the JSON export. The new curated recipe library is separate from those records. Recheck old saved scans; old results are not recalculated automatically.
+
+Data: Open Food Facts (ODbL; https://world.openfoodfacts.org/), USDA FoodData Central (https://fdc.nal.usda.gov/). ZXing browser 0.1.5 via jsDelivr is the fallback scanner. Internet required for lookups and first fallback library load. Local data is not encrypted. Real hardware and live API results require device testing.
+
+## Gluten-Free Kitchen
+The new Recipes tab contains 100 published recipe references: 51 Turkish, 47 German & Alpine, and 2 international. Browse by cuisine, category (main dishes, starters/snacks, soups, salads, bread/dough, desserts), or text search. Save favourites locally and tick ingredients while preparing a dish.
+
+68 entries include English recipe notes with source-based quantities and paraphrased preparation. 32 are source-only entries, explicitly marked as such. Every entry links to the original recipe, names the publisher, and shows cooking method plus time, heat and yield when available. Missing or unclear values are not guessed. Original recipes may be Turkish, German or English. No food photos are copied. The recipes have not been independently kitchen-tested. Check the original for details, verify ingredients and prevent cross-contact.
+
+Recipe notes and categories are bundled for offline use after successful PWA caching; original external recipes need internet. The barcode assessment and camera implementation are unchanged from 1.4.0, including the saved-scan rules version.
+
+## v1.6 expansion
+100 unique recipe references; 68 with English offline recipe notes, 32 with original-source links only. The 54 additions include 33 with ingredient amounts and preparation notes and 21 reference-only entries. Source availability and recipe detail vary. No recipe was independently kitchen-tested. Added an Offline notes filter. Original v1.5 recipe IDs and all barcode decision and camera logic retained; release strings updated.
+
+## v1.7 Motion edition
+Presentation-only improvements: animated home scanner motif, tap feedback, live scan sweep, lookup animation, verdict reveal, recipe and navigation transitions, reduced-motion support. No intentional changes to camera, database, gluten assessment, stored data or recipe content. No extra libraries.
+
+## v1.8 — Studio edition
+- New dark evergreen hero with animated radar, electric-lime scanner button, lavender recipe shortcut, new app icon and floating navigation.
+- All verdict logic, scanner behavior, recipe data and local storage unchanged. CSS respects reduced motion.
+- No new third-party dependencies. App shell update version 1.8.0.
+
+## v1.9 — Midnight & Merlot
+- Navy scanner, champagne accents, merlot recipe surfaces, warm ivory canvas and matching icons.
+- No changes to barcode logic, verdict meanings, recipe content or local storage.
+- Design guidance: https://accessibility.huit.harvard.edu/color
+
+## v2.0 — Neon / Futuristic
+- Full circular animated scanner button, four real shortcuts, luminous floating navigation and matching icons.
+- Holographic product stage uses actual database photo when supplied, otherwise a generic scan icon. No simulated product photos.
+- Horizontal recipe cards, quick category chips and collapsible filters. Existing 100 recipes and source links retained; category icons rather than dish photographs.
+- Original barcode assessment, API lookup and camera code preserved. Local data key unchanged.
+- Local wave.svg is cached with app shell. CSS/SVG animation, no new dependencies; reduced motion supported.
+- Chromium simulation: four viewport sizes, navigation, recipe category filter and detail, all three verdict states, camera overlay and reduced motion. Live phone camera, network APIs and service worker update not retested.
+
+## v2.8 — Remove map integrations
+Restores the pre-map v2.0 futuristic layout. Barcode scanning, gluten assessment, all 100 recipe references, local saved data and install/update functions remain. No Google Maps, Geoapify, map scripts, location permissions or personal map API keys. Product lookups still use Open Food Facts and the public USDA DEMO_KEY fallback.
+
+### Existing GitHub Pages installation
+1. Revoke both previously exposed map keys in their provider dashboards. Removing files cannot revoke a key or erase earlier commits.
+2. Delete `radar.js` and `radar-config.js` from the GitHub repository (and any other obsolete map-only files from older versions). Upload the contents of this ZIP, overwriting existing files.
+3. More → Check for updates → Update now. The new service worker deletes all previous GlutenPilot shell caches in its own scope; personal local storage is retained, except the obsolete map-key setting. If the browser is still showing an old shell, close and reopen the app and check updates again.
