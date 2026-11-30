@@ -1,4 +1,4 @@
-# GlutenPilot v1.6.0 — Barcode scanner + Gluten-Free Kitchen
+# GlutenPilot v1.7.0 — Barcode scanner + Gluten-Free Kitchen
 
 English, mobile-first PWA. No account or app backend. Scan a barcode; Open Food Facts is checked first and USDA FoodData Central (exact GTIN only, DEMO_KEY limits) is a fallback if ingredients are missing. If no reliable information is retrieved, read the current package manually. No ingredient-photo/OCR feature or manufacturer/web search links. Database product pictures are optional.
 
@@ -23,3 +23,6 @@ Recipe notes and categories are bundled for offline use after successful PWA cac
 
 ## v1.6 expansion
 100 unique recipe references; 68 with English offline recipe notes, 32 with original-source links only. The 54 additions include 33 with ingredient amounts and preparation notes and 21 reference-only entries. Source availability and recipe detail vary. No recipe was independently kitchen-tested. Added an Offline notes filter. Original v1.5 recipe IDs and all barcode decision and camera logic retained; release strings updated.
+
+## v1.7 Motion edition
+Presentation-only improvements: animated home scanner motif, tap feedback, live scan sweep, lookup animation, verdict reveal, recipe and navigation transitions, reduced-motion support. No intentional changes to camera, database, gluten assessment, stored data or recipe content. No extra libraries.
