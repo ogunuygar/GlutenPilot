@@ -26,3 +26,13 @@ Recipe notes and categories are bundled for offline use after successful PWA cac
 
 ## v1.7 Motion edition
 Presentation-only improvements: animated home scanner motif, tap feedback, live scan sweep, lookup animation, verdict reveal, recipe and navigation transitions, reduced-motion support. No intentional changes to camera, database, gluten assessment, stored data or recipe content. No extra libraries.
+
+## v1.8 — Studio edition
+- New dark evergreen hero with animated radar, electric-lime scanner button, lavender recipe shortcut, new app icon and floating navigation.
+- All verdict logic, scanner behavior, recipe data and local storage unchanged. CSS respects reduced motion.
+- No new third-party dependencies. App shell update version 1.8.0.
+
+## v1.9 — Midnight & Merlot
+- Navy scanner, champagne accents, merlot recipe surfaces, warm ivory canvas and matching icons.
+- No changes to barcode logic, verdict meanings, recipe content or local storage.
+- Design guidance: https://accessibility.huit.harvard.edu/color
